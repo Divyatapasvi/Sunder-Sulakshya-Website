@@ -4,17 +4,17 @@
     const status = document.getElementById('motivation-status');
     const more = document.getElementById('motivation-more');
     if (!grid || !status || !more) return;
-    let nextPageToken = '', busy = false;
+    let busy = false;
     const seen = new Set();
     async function load() {
         if (busy) return;
         busy = true; more.disabled = true; status.textContent = 'Loading motivation videos…';
         try {
-            const response = await fetch('/api/youtube-shorts' + (nextPageToken ? '?pageToken=' + encodeURIComponent(nextPageToken) : ''), { signal: AbortSignal.timeout(30000) });
+            const response = await fetch('/api/youtube-shorts', { signal: AbortSignal.timeout(30000) });
             if (!response.ok) throw new Error('unavailable');
             const data = await response.json();
             if (!Array.isArray(data.videos)) throw new Error('invalid response');
-            for (const video of data.videos) {
+            for (const video of data.videos.slice(0, 10)) {
                 if (!/^[\w-]{11}$/.test(video.id) || seen.has(video.id)) continue;
                 seen.add(video.id);
                 const card = document.createElement('article'); card.className = 'special-video-card';
@@ -28,9 +28,8 @@
                 const heading = document.createElement('h3'); const titleLink = link.cloneNode(false); titleLink.className = ''; titleLink.textContent = video.title;
                 heading.append(titleLink); card.append(link, heading); grid.append(card);
             }
-            nextPageToken = data.nextPageToken || '';
-            more.hidden = !nextPageToken; more.textContent = 'Load more videos';
-            status.textContent = seen.size ? `${seen.size} videos loaded.` : nextPageToken ? 'No short videos in this batch. Load more to check older uploads.' : 'No motivation videos are available yet.';
+            more.hidden = true;
+            status.textContent = seen.size ? `${seen.size} recent videos.` : 'No motivation videos are available yet.';
         } catch (_) {
             status.textContent = 'Videos are currently unavailable here. You can watch them on our YouTube channel.';
             more.hidden = false; more.textContent = 'Try again';
