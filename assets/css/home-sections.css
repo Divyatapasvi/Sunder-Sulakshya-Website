@@ -528,15 +528,16 @@
 }
 
 #latest-updates .lu-nav-btn {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background-color: transparent;
-    border: 1px solid #C8A24A;
+    border: 3px solid #C8A24A;
     color: #6E473B;
-    font-size: 0.9rem;
+    font-size: 2rem;
+    line-height: 1;
     cursor: pointer;
     transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
@@ -999,3 +1000,11 @@
 .footer-logo-image {
     filter: brightness(0) invert(1); width: 280px; height: auto; object-fit: contain;
 }
+
+/* Hero controls appear after the initial responsive image loads and decodes. */
+.hero-banner-container .slider-btn { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease; }
+.hero-banner-container.hero-ready .slider-btn { opacity: 1; visibility: visible; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .hero-banner-container .slider-btn { transition: none; } }
+
+/* Larger, clearer homepage navigation arrows. */
+.hero-banner-container .slider-btn svg { width: 32px; height: 32px; }
