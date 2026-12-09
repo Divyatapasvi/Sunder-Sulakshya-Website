@@ -214,7 +214,7 @@
         [
             {
                 type: "photo",
-                src: "https://ik.imagekit.io/sulaksya/A.webp",
+                src: "https://ik.imagekit.io/sulaksya/A.webp?updatedAt=1796812538279",
                 alt: "Sulakshya Mati Mataji reading a book"
             },
             { type: "quote", italic: "Being Lonely is Painful", sub: "BUT BEING WITH THE WRONG PEOPLE<br>IS MORE PAINFUL..." },
@@ -233,7 +233,7 @@
             { type: "quote", italic: "Losing the Wrong People", sub: "IS NOT A LOSS,<br>IT IS SPACE <br>FOR PEACE..." },
             {
                 type: "photo",
-                src: "https://ik.imagekit.io/sulaksya/D.webp",
+                src: "https://ik.imagekit.io/sulaksya/D.webp?updatedAt=1796812538176",
                 alt: "Sulakshya Mati Mataji in profile with her hand resting on her chin"
             }
         ],
