@@ -1,0 +1,10 @@
+/* Prevent transformed animation children from widening the mobile viewport. */
+html { overflow-x: clip; }
+/* The blurred navbar creates a stacking context: keep its drawer above the overlay. */
+.navbar-inner { position: relative; z-index: 91; }
+/* Existing focus styling is extended to all native keyboard controls. */
+a:focus-visible, button:focus-visible { outline: 2px solid #e7c877; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

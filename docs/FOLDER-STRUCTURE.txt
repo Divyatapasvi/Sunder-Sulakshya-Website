@@ -1,0 +1,32 @@
+GITHUB UPLOAD CONTENTS
+
+index.html                  Home page
+classes-and-pravachan/       Classes page HTML
+social-media/               Social media page HTML
+assets/css/                 All page and shared stylesheets
+assets/js/                  All page scripts, accessibility and analytics
+api/                        Server-side Motivation Videos endpoint
+assets/images/              Optimized book cover
+images/                     Original images (paths preserved)
+images/done/                Existing WebP library (paths preserved)
+documents/                  Book PDF (path preserved for CDN links)
+docs/                       Deployment instructions and this guide
+404.html                    Not-found page
+vercel.json                 Hosting redirects and headers
+robots.txt, sitemap.xml      Search engine files
+favicon files               Browser and Apple icons
+.gitignore, .vercelignore, .gitattributes
+
+FINAL ZIP: .local/sunder-sulakshya-github-upload.zip
+Extract the ZIP and upload its CONTENTS to the GitHub repository root.
+index.html and vercel.json must be directly at the repository root.
+Include the dotfiles. Do not upload the ZIP itself, .git or .local.
+When replacing an existing repository, remove obsolete root style.css,
+sections.css and script.js, and obsolete style.css/script.js in the two
+page folders. Their replacements now live in assets/css and assets/js.
+Also remove the old Classes & Pravachan and Social Media page folders
+if they still exist on GitHub. Do not delete images or documents.
+
+Enable Vercel Web Analytics before deploying the updated website.
+The old live/classes YouTube API remains removed. The new Motivation Videos
+endpoint is api/youtube-shorts.js; set YOUTUBE_API_KEY in Vercel to enable it.
