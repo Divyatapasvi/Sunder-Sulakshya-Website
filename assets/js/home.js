@@ -85,7 +85,6 @@
 (function () {
     const updatesData = [
         {
-            date: "05 DECEMBER 2026",
             title: "Sanmati Sunder Shravak Sanskar Shivir",
             totalPhotosLabel: "1 / 5 updates",
             image: "https://ik.imagekit.io/sulaksya/1.webp",
@@ -96,7 +95,6 @@
             ]
         },
         {
-            date: "28 NOVEMBER 2026",
             title: "Sunder Yuva Manch",
             totalPhotosLabel: "2 / 5 updates",
             image: "https://ik.imagekit.io/sulaksya/2.webp",
@@ -107,7 +105,6 @@
             ]
         },
         {
-            date: "19 NOVEMBER 2026",
             title: "Kaun Banega Gyanpati",
             totalPhotosLabel: "3 / 5 updates",
             image: "https://ik.imagekit.io/sulaksya/3.webp",
@@ -118,7 +115,6 @@
             ]
         },
         {
-            date: "12 NOVEMBER 2026",
             title: "Karma Ka Prabhaav",
             totalPhotosLabel: "4 / 5 updates",
             image: "https://ik.imagekit.io/sulaksya/4.webp",
@@ -130,7 +126,6 @@
             ]
         },
         {
-            date: "04 NOVEMBER 2026",
             title: "The Ratnatray Show (Gatha ~ Pradeep Se Sunder, Jagatpujya Digambar)",
             totalPhotosLabel: "5 / 5 updates",
             image: "https://ik.imagekit.io/sulaksya/5.webp",
@@ -181,7 +176,7 @@
             photoEl.style.opacity = "1";
 
             counterEl.textContent = item.totalPhotosLabel;
-            dateEl.textContent = item.date;
+            dateEl.textContent = "Initiatives";
             titleEl.textContent = item.title;
 
             paragraphsEl.innerHTML = item.paragraphs
@@ -487,6 +482,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const mobileQuery = window.matchMedia('(max-width: 767px)');
         let currentSlide = 0;
         let autoPlayInterval;
+        let renderVersion = 0;
+        const hero = heroSlidesContainer.closest('.hero-banner-container');
 
         const getActiveImages = () => {
             if (
@@ -525,6 +522,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!images.length) return;
             if (currentSlide >= images.length) currentSlide = 0;
 
+            const version = ++renderVersion;
+            clearInterval(autoPlayInterval);
+            hero.classList.remove('hero-ready');
             heroSlidesContainer.innerHTML = '';
             heroDotsContainer.innerHTML = '';
 
@@ -551,7 +551,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 heroDotsContainer.appendChild(dot);
             });
 
-            resetAutoPlay();
+            const activeImage = heroSlidesContainer.querySelector('.hero-slide.active img');
+            const revealControls = async () => {
+                if (activeImage.naturalWidth && activeImage.decode) {
+                    try { await activeImage.decode(); } catch (_) { /* Allow navigation if decoding fails. */ }
+                }
+                if (version !== renderVersion) return;
+                hero.classList.add('hero-ready');
+                resetAutoPlay();
+            };
+            // Also reveal on error so visitors can move past a failed image.
+            activeImage.loading = 'eager';
+            if (activeImage.complete) revealControls();
+            else {
+                activeImage.addEventListener('load', revealControls, { once: true });
+                activeImage.addEventListener('error', revealControls, { once: true });
+            }
         };
 
         document.getElementById('prev-slide')?.addEventListener('click', () => {
