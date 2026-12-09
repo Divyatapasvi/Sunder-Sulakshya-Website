@@ -1371,3 +1371,6 @@ body.drawer-open {
 #motivation-more[hidden] { display: none; }
 #motivation-more:disabled { opacity: .6; cursor: wait; }
 #motivation-status { margin-bottom: 20px; }
+
+/* Portrait frames apply only to Motivation Videos. */
+#motivation-grid .motivation-frame { aspect-ratio: 4 / 5; }
