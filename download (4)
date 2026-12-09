@@ -1,0 +1,14 @@
+.git
+.env*
+.local
+.vercel
+node_modules
+__pycache__
+*.log
+README.md
+docs
+.seo-backup
+.seo-tools
+seo-reports
+seo-deliverables
+scripts
